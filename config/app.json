@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "interstitial": {
+    "enabled": true,
+    "graceDays": 3,
+    "minimumIntervalSeconds": 240,
+    "onDoorClose": true,
+    "onEditSave": true,
+    "onScanSave": true
+  },
+  "sharing": {
+    "free": false
+  },
+  "campaign": {
+    "freeUntil": "2027-02-28"
+  }
+}
