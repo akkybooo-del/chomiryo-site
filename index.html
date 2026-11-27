@@ -6,10 +6,10 @@
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#e9eff5" />
   <title>調味料メモ｜調味料の残量と期限をむだなく管理</title>
-  <meta name="description" content="冷蔵庫の見た目で調味料の残量と期限を管理する iPhone アプリ。無料で使えます。" />
+  <meta name="description" content="冷蔵庫の見た目で調味料の残量と期限を管理する iPhone アプリ。無料で使えます。2027年2月末までにインストールした方は、デコも共有もずっと無料。" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="調味料メモ｜調味料の残量と期限をむだなく管理" />
-  <meta property="og:description" content="冷蔵庫の見た目で調味料の残量と期限を管理する iPhone アプリ。" />
+  <meta property="og:description" content="冷蔵庫の見た目で調味料の残量と期限を管理する iPhone アプリ。2027年2月末までにインストールした方は、デコも共有もずっと無料。" />
   <meta property="og:url" content="https://akkybooo-del.github.io/chomiryo-site/" />
   <meta property="og:image" content="https://akkybooo-del.github.io/chomiryo-site/assets/lp/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -17,8 +17,8 @@
   <link rel="preload" as="image" href="assets/lp/shelf.webp" type="image/webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- 見出しの字だけを取り寄せる（text=）ので軽い。見出しの文を変えたら、ここの text= も足す -->
-  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&display=swap&text=%E8%AA%BF%E5%91%B3%E6%96%99%E3%81%AE%E6%AE%8B%E9%87%8F%E3%81%A8%E6%9C%9F%E9%99%90%E3%82%92%E3%82%80%E3%81%A0%E3%81%AA%E3%81%8F%E7%AE%A1%E7%90%86%E9%80%9A%E7%9F%A5%E3%81%A7%E8%B2%B7%E3%81%84%E5%BF%98%E3%82%8C%E9%98%B2%E6%AD%A2%E3%83%90%E3%83%BC%E3%82%B3%E3%83%89%E3%81%99%E3%81%90%E3%81%AB%E7%99%BB%E9%8C%B2%E3%83%87%E3%81%A3%E3%81%A6%E3%83%86%E3%83%B3%E3%82%B7%E3%83%A7%E3%81%8C%E4%B8%8A%E3%82%8B%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%BF%E3%82%93%E5%85%B1%E6%9C%89%E3%82%82%E3%81%8B%E3%81%9F%E3%83%A1%E3%83%A2%E3%82%82%E3%81%AE%E3%81%8A%E9%A1%98%E7%84%A1%E3%83%97%E3%83%A9%E3%82%B9" rel="stylesheet" />
+  <!-- 見出しと宣伝の大きな字だけを取り寄せる（text=）ので軽い。文を変えたら、ここの text= も足す -->
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&display=swap&text=%E8%AA%BF%E5%91%B3%E6%96%99%E3%81%AE%E6%AE%8B%E9%87%8F%E3%81%A8%E6%9C%9F%E9%99%90%E3%82%92%E3%82%80%E3%81%A0%E3%81%AA%E3%81%8F%E7%AE%A1%E7%90%86%E9%80%9A%E7%9F%A5%E3%81%A7%E8%B2%B7%E3%81%84%E5%BF%98%E3%82%8C%E9%98%B2%E6%AD%A2%E3%83%90%E3%83%BC%E3%82%B3%E3%83%89%E3%81%99%E3%81%90%E3%81%AB%E7%99%BB%E9%8C%B2%E3%83%87%E3%81%A3%E3%81%A6%E3%83%86%E3%83%B3%E3%82%B7%E3%83%A7%E3%81%8C%E4%B8%8A%E3%82%8B%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%BF%E3%82%93%E5%85%B1%E6%9C%89%E3%82%82%E3%81%8B%E3%81%9F%E3%83%A1%E3%83%A2%E3%81%8A%E9%A1%98%E3%81%9A%E7%84%A1" rel="stylesheet" />
   <style>
     :root {
       --door: #e9eff5;
@@ -37,6 +37,8 @@
       --free-ink: #1f6b4a;
       --plus-bg: #ffe0b8;
       --plus-ink: #85460c;
+      --coral: #e85d47;
+      --coral-soft: #ffd9cf;
       --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --head: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
     }
@@ -106,6 +108,62 @@
     }
     .chip.free { background: var(--free-bg); color: var(--free-ink); }
     .chip.plus { background: var(--plus-bg); color: var(--plus-ink); }
+    .chip.camp { background: var(--coral); color: #fff; }
+
+    /* —— 締め切りの宣伝（2027年2月末まで）。過ぎたら html に camp-over が付き、元の札と比べに戻る —— */
+    .camp-over .camp { display: none !important; }
+    html:not(.camp-over) .after-camp { display: none !important; }
+
+    /* 扉に貼るシール。白い縁と、内側のミシン目 */
+    .camp-sticker {
+      position: relative;
+      margin: 4px 6px 22px;
+      padding: 20px 16px 22px;
+      border: 6px solid #fff;
+      border-radius: 32px;
+      background: var(--coral);
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 14px 28px rgba(160, 60, 40, 0.28);
+      transform: rotate(var(--tilt, 0deg));
+    }
+    .camp-sticker::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 2px dashed var(--coral-soft);
+      border-radius: 22px;
+      pointer-events: none;
+    }
+    .camp-top { font-size: clamp(14px, 4.2vw, 17px); font-weight: 800; color: var(--coral-soft); }
+    /* 狭い画面では「〜までに」と「インストールで」の間で折る（一文字だけ落ちないように） */
+    .camp-top span { display: inline-block; white-space: nowrap; }
+    .camp-big {
+      margin-top: 4px;
+      font-family: var(--head);
+      font-weight: 900;
+      font-size: clamp(36px, 11vw, 48px);
+      line-height: 1.18;
+      word-break: keep-all;
+    }
+
+    /* ボタンの上に乗せる小さな札 */
+    .get-tag {
+      position: absolute;
+      left: 50%;
+      top: -13px;
+      z-index: 1;
+      transform: translateX(-50%) rotate(-2deg);
+      padding: 3px 12px;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      background: var(--coral);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      pointer-events: none;
+    }
 
     /* —— 扉に貼ったメモ —— */
     .note {
@@ -146,7 +204,10 @@
       box-shadow: 0 10px 24px rgba(90, 60, 40, 0.1);
     }
     .plan.is-plus { background: var(--peach); }
-    .plan .chip { margin-bottom: 10px; }
+    .plan .chip { margin-bottom: 10px; white-space: normal; }
+    /* 期間中は左（ずっと無料）の中身が多いので広くする。minmax(0, …) で、長い札が欄を押し広げないように */
+    .plans.camp { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+    .chip .nw { display: inline-block; white-space: nowrap; }
     .plan li {
       list-style: none;
       padding: 7px 0;
@@ -207,7 +268,11 @@
       .get a { transition: none; }
     }
   </style>
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    document.documentElement.classList.add("js");
+    // 締め切り（2027年2月28日の終わり、日本時間）を過ぎたら宣伝を隠す。延ばしたらここも直す
+    if (Date.now() >= Date.parse("2027-03-01T00:00:00+09:00")) document.documentElement.classList.add("camp-over");
+  </script>
 </head>
 <body>
   <main class="page">
@@ -217,6 +282,10 @@
         調味料メモ
         <span class="chip free">iPhone で無料</span>
       </p>
+      <div class="camp camp-sticker pop" style="--tilt: -1.6deg">
+        <p class="camp-top"><span>2027年2月末までに</span> <span>インストールで</span></p>
+        <p class="camp-big">デコも共有も<br />ずっと無料</p>
+      </div>
       <h1>調味料の残量と<br />期限をむだなく管理</h1>
       <img class="hero-shot pop" src="assets/lp/shelf.webp" width="1000" height="1553" fetchpriority="high"
            alt="冷蔵庫の棚に調味料の瓶が並び、瓶ごとに残量のメーターが出ている画面" />
@@ -235,27 +304,50 @@
     </section>
 
     <section class="note pop" style="--tint: var(--blush); --pin: #f08a9a; --tilt: -0.7deg">
-      <p class="chips"><span class="chip free">シール5枚まで無料</span><span class="chip plus">全部はプラス（買い切り）</span></p>
+      <p class="chips"><span class="chip camp">2月末までに入れると ずっと無料</span><span class="chip free after-camp">シール5枚まで無料</span><span class="chip plus after-camp">全部はプラス（買い切り）</span></p>
       <h2>デコって<br />テンションが上がる<br />冷蔵庫に</h2>
       <img src="assets/lp/decor.webp" width="900" height="1397" loading="lazy"
            alt="冷蔵庫の扉にシールや写真、紙のメモを貼ってデコした画面" />
     </section>
 
     <section class="note pop" style="--tint: var(--lilac); --pin: #a98fe0; --tilt: 0.8deg">
-      <p class="chips"><span class="chip plus">プラス（買い切り）</span><span class="chip free">招かれた人は無料</span></p>
+      <p class="chips"><span class="chip camp">2月末までに入れると ずっと無料</span><span class="chip plus after-camp">プラス（買い切り）</span><span class="chip free after-camp">招かれた人は無料</span></p>
       <h2>みんなで共有も<br />かんたん</h2>
       <img src="assets/lp/family.webp" width="900" height="1200" loading="lazy"
            alt="みんなの冷蔵庫の席の画面と、LINE などで招待する画面" />
     </section>
 
     <section class="note pop" style="--tint: var(--mint); --pin: #6fc49a; --tilt: -0.6deg">
-      <p class="chips"><span class="chip free">紙のメモは無料</span><span class="chip plus">みんなに届くのはプラス</span></p>
+      <p class="chips"><span class="chip camp">2月末までに入れると ずっと無料</span><span class="chip free after-camp">紙のメモは無料</span><span class="chip plus after-camp">みんなに届くのはプラス</span></p>
       <h2>メモで<br />買いもののお願いも</h2>
       <img src="assets/lp/memo.webp" width="900" height="790" loading="lazy"
            alt="扉のメモと「扉にメモが貼られたよ」の通知" />
     </section>
 
-    <section class="plans" aria-label="無料とプラスのちがい">
+    <section class="plans camp" aria-label="2027年2月末までにインストールした方と、プラスのちがい">
+      <div class="plan pop">
+        <span class="chip camp"><span class="nw">2月末までに入れると</span> <span class="nw">ずっと無料</span></span>
+        <ul>
+          <li>残量と期限</li>
+          <li>通知</li>
+          <li>バーコード</li>
+          <li>紙のメモ</li>
+          <li>シール全部</li>
+          <li>写真のシール</li>
+          <li>冷蔵庫の色 ＋5色</li>
+          <li>みんなの冷蔵庫<br />6人まで</li>
+          <li>広告あり</li>
+        </ul>
+      </div>
+      <div class="plan is-plus pop">
+        <span class="chip plus"><span class="nw">プラス</span><span class="nw">（買い切り）</span></span>
+        <ul>
+          <li>広告なし</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="plans after-camp" aria-label="無料とプラスのちがい">
       <div class="plan pop">
         <span class="chip free">無料</span>
         <ul>
@@ -291,6 +383,7 @@
   </main>
 
   <div class="get">
+    <span class="get-tag camp">2月末まで デコも共有も ずっと無料</span>
     <a id="get" href="https://app-waitlist.tethtechlabs.workers.dev/go/chomiryo-memo/ios?placement=lp_sticky">App Store で無料ダウンロード</a>
   </div>
 
