@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#e9eff5" />
+  <meta name="theme-color" content="#fdeef1" />
   <title>調味料メモ｜調味料の残量と期限をむだなく管理</title>
   <meta name="description" content="冷蔵庫の見た目で調味料の残量と期限を管理する iPhone アプリ。無料で使えます。2027年2月末までにインストールした方は、デコも共有もずっと無料。" />
   <meta property="og:type" content="website" />
@@ -14,15 +14,15 @@
   <meta property="og:image" content="https://akkybooo-del.github.io/chomiryo-site/assets/lp/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="assets/lp/icon.webp" type="image/webp" />
-  <link rel="preload" as="image" href="assets/lp/shelf.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/lp/ad-poster.webp" type="image/webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- 見出しと宣伝の大きな字だけを取り寄せる（text=）ので軽い。文を変えたら、ここの text= も足す -->
-  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&display=swap&text=%E8%AA%BF%E5%91%B3%E6%96%99%E3%81%AE%E6%AE%8B%E9%87%8F%E3%81%A8%E6%9C%9F%E9%99%90%E3%82%92%E3%82%80%E3%81%A0%E3%81%AA%E3%81%8F%E7%AE%A1%E7%90%86%E9%80%9A%E7%9F%A5%E3%81%A7%E8%B2%B7%E3%81%84%E5%BF%98%E3%82%8C%E9%98%B2%E6%AD%A2%E3%83%90%E3%83%BC%E3%82%B3%E3%83%89%E3%81%99%E3%81%90%E3%81%AB%E7%99%BB%E9%8C%B2%E3%83%87%E3%81%A3%E3%81%A6%E3%83%86%E3%83%B3%E3%82%B7%E3%83%A7%E3%81%8C%E4%B8%8A%E3%82%8B%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%BF%E3%82%93%E5%85%B1%E6%9C%89%E3%82%82%E3%81%8B%E3%81%9F%E3%83%A1%E3%83%A2%E3%81%8A%E9%A1%98%E3%81%9A%E7%84%A1" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&display=swap&text=%E8%AA%BF%E5%91%B3%E6%96%99%E3%81%AE%E6%AE%8B%E9%87%8F%E3%81%A8%E6%9C%9F%E9%99%90%E3%82%92%E3%82%80%E3%81%A0%E3%81%AA%E3%81%8F%E7%AE%A1%E7%90%86%E7%93%B6%E8%A6%8B%E3%81%9F%E7%9B%AE%E3%81%A7%E3%82%8A%E3%81%8C%E3%81%B2%E5%AE%B6%E6%97%8F%E5%90%8C%E3%81%98%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%BF%E3%82%93%E3%82%89%E3%82%8C%E3%82%8B%E6%89%89%E3%81%AF%E3%82%B7%E3%83%BC%E3%83%AB%E3%83%87%E3%82%B3%E3%82%82%E5%85%B1%E6%9C%89%E3%81%9A%E3%81%A3%E7%84%A1" rel="stylesheet" />
   <style>
     :root {
-      --door: #e9eff5;
-      --door-deep: #d9e3ec;
+      --door: #fdeef1;
+      --door-deep: #ecf6f2;
       --ink: #3b2416;
       --ink-soft: #6f5647;
       --paper: #fffaf1;
@@ -89,6 +89,20 @@
       width: 100%;
       margin: 18px auto 0;
     }
+    /* 広告と同じ動画。画面の高さに収めて、扉のように角を丸める */
+    .ad {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: min(56vh, 600px);
+      aspect-ratio: 9 / 16;
+      margin: 0 auto;
+      border-radius: 34px;
+      background: var(--door);
+      box-shadow: 0 18px 36px rgba(150, 70, 80, 0.18);
+      object-fit: cover;
+    }
+    .lead { margin-top: 34px; text-align: center; }
 
     /* —— 札 —— */
     .chips {
@@ -286,42 +300,32 @@
         <p class="camp-top"><span>2027年2月末までに</span> <span>インストールで</span></p>
         <p class="camp-big">デコも共有も<br />ずっと無料</p>
       </div>
-      <h1>調味料の残量と<br />期限をむだなく管理</h1>
-      <img class="hero-shot pop" src="assets/lp/shelf.webp" width="1000" height="1553" fetchpriority="high"
+      <video class="ad camp" src="assets/lp/ad.mp4" poster="assets/lp/ad-poster.webp" width="720" height="1280"
+             autoplay muted loop playsinline preload="auto"
+             aria-label="冷蔵庫の扉を開くと瓶ごとの残量が見え、家族と同じ冷蔵庫の席、扉をシールでデコる様子が流れる動画"></video>
+      <img class="hero-shot after-camp" src="assets/lp/shelf.webp" width="1000" height="1553" loading="lazy"
            alt="冷蔵庫の棚に調味料の瓶が並び、瓶ごとに残量のメーターが出ている画面" />
+      <h1 class="lead">調味料の残量と<br />期限をむだなく管理</h1>
     </header>
 
-    <section class="note pop" style="--tint: var(--sky); --pin: #7fb6e6; --tilt: -0.8deg">
-      <h2>通知で<br />買い忘れ防止</h2>
-      <img src="assets/lp/notify.webp" width="900" height="914" loading="lazy"
-           alt="ロック画面に残量が少ないことと賞味期限を知らせる通知が届いている" />
-    </section>
-
-    <section class="note pop" style="--tint: var(--butter); --pin: #e8b93c; --tilt: 0.7deg">
-      <h2>バーコードで<br />すぐに登録</h2>
-      <img src="assets/lp/scan.webp" width="900" height="1172" loading="lazy"
-           alt="バーコードを読み取って、こいくち醤油が登録された画面" />
-    </section>
-
-    <section class="note pop" style="--tint: var(--blush); --pin: #f08a9a; --tilt: -0.7deg">
-      <p class="chips"><span class="chip camp">2月末までに入れると ずっと無料</span><span class="chip free after-camp">シール5枚まで無料</span><span class="chip plus after-camp">全部はプラス（買い切り）</span></p>
-      <h2>デコって<br />テンションが上がる<br />冷蔵庫に</h2>
-      <img src="assets/lp/decor.webp" width="900" height="1397" loading="lazy"
-           alt="冷蔵庫の扉にシールや写真、紙のメモを貼ってデコした画面" />
+    <section class="note pop" style="--tint: var(--blush); --pin: #f08a9a; --tilt: -0.8deg">
+      <h2>瓶の見た目で<br />残りがひと目</h2>
+      <img src="assets/lp/shelf.webp" width="1000" height="1553" loading="lazy"
+           alt="冷蔵庫の棚に調味料の瓶が並び、瓶ごとに残量のメーターが出ている画面" />
     </section>
 
     <section class="note pop" style="--tint: var(--lilac); --pin: #a98fe0; --tilt: 0.8deg">
       <p class="chips"><span class="chip camp">2月末までに入れると ずっと無料</span><span class="chip plus after-camp">プラス（買い切り）</span><span class="chip free after-camp">招かれた人は無料</span></p>
-      <h2>みんなで共有も<br />かんたん</h2>
+      <h2>家族と同じ冷蔵庫を<br />みんなで見られる</h2>
       <img src="assets/lp/family.webp" width="900" height="1200" loading="lazy"
            alt="みんなの冷蔵庫の席の画面と、LINE などで招待する画面" />
     </section>
 
-    <section class="note pop" style="--tint: var(--mint); --pin: #6fc49a; --tilt: -0.6deg">
-      <p class="chips"><span class="chip camp">2月末までに入れると ずっと無料</span><span class="chip free after-camp">紙のメモは無料</span><span class="chip plus after-camp">みんなに届くのはプラス</span></p>
-      <h2>メモで<br />買いもののお願いも</h2>
-      <img src="assets/lp/memo.webp" width="900" height="790" loading="lazy"
-           alt="扉のメモと「扉にメモが貼られたよ」の通知" />
+    <section class="note pop" style="--tint: var(--mint); --pin: #6fc49a; --tilt: -0.7deg">
+      <p class="chips"><span class="chip camp">2月末までに入れると ずっと無料</span><span class="chip free after-camp">シール5枚まで無料</span><span class="chip plus after-camp">全部はプラス（買い切り）</span></p>
+      <h2>扉はシールで<br />デコれる</h2>
+      <img src="assets/lp/decor.webp" width="900" height="1397" loading="lazy"
+           alt="冷蔵庫の扉にシールや写真、紙のメモを貼ってデコした画面" />
     </section>
 
     <section class="plans camp" aria-label="2027年2月末までにインストールした方と、プラスのちがい">
