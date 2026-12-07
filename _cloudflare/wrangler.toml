@@ -1,0 +1,14 @@
+# 調味料メモの LP（chomiryo.tethtechlabs.com）。中身は build.sh が dist/ に組み立てる。
+# github.io（このリポジトリの GitHub Pages）には、アプリが読む設定と規約などだけが出る。
+# `_` で始まるフォルダーは GitHub Pages（Jekyll）に出ないので、LP の元は _lp/ に置く。
+name = "chomiryo-lp"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+routes = [{ pattern = "chomiryo.tethtechlabs.com", custom_domain = true }]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+# 動画だけ worker.js を通す（Range に答えるため）。ほかは静的な配信のまま
+run_worker_first = ["/assets/lp/*.mp4"]

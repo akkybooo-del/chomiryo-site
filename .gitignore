@@ -1,0 +1,3 @@
+_cloudflare/dist/
+.wrangler/
+_cloudflare/.wrangler/

@@ -2,463 +2,64 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light" />
-  <meta name="theme-color" content="#fdeef1" />
-  <title>調味料メモ｜調味料の残量と期限をむだなく管理</title>
-  <meta name="description" content="冷蔵庫の見た目で調味料の残量と期限を管理する iPhone アプリ。無料で使えます。2027年2月末までにインストールした方は、デコも共有もずっと無料。" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="調味料メモ｜調味料の残量と期限をむだなく管理" />
-  <meta property="og:description" content="冷蔵庫の見た目で調味料の残量と期限を管理する iPhone アプリ。2027年2月末までにインストールした方は、デコも共有もずっと無料。" />
-  <meta property="og:url" content="https://akkybooo-del.github.io/chomiryo-site/" />
-  <meta property="og:image" content="https://akkybooo-del.github.io/chomiryo-site/assets/lp/og.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="assets/lp/icon.webp" type="image/webp" />
-  <link rel="preload" as="image" href="assets/lp/ad-poster.webp" type="image/webp" fetchpriority="high" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- 見出しと宣伝の大きな字だけを取り寄せる（text=）ので軽い。文を変えたら、ここの text= も足す -->
-  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@900&display=swap&text=%E8%AA%BF%E5%91%B3%E6%96%99%E3%81%AE%E6%AE%8B%E9%87%8F%E3%81%A8%E6%9C%9F%E9%99%90%E3%82%92%E3%82%80%E3%81%A0%E3%81%AA%E3%81%8F%E7%AE%A1%E7%90%86%E3%82%8A%E3%82%82%E8%B3%9E%E3%81%B2%E7%9B%AE%E3%81%A7%E3%82%8F%E3%81%8B%E3%82%8B%E3%81%9A%E3%83%BB%E5%88%87%E3%82%8C%E3%81%AF%E9%80%9A%E7%9F%A5%E8%B2%B7%E3%81%84%E5%BF%98%E9%98%B2%E6%AD%A2%E3%83%90%E3%83%BC%E3%82%B3%E3%83%89%E8%AA%AD%E3%82%93%E3%81%99%E3%81%90%E7%99%BB%E9%8C%B2%E5%AE%B6%E6%97%8F%E5%90%8C%E3%81%98%E5%86%B7%E8%94%B5%E5%BA%AB%E3%81%BF%E8%A6%8B%E3%82%89%E6%89%89%E3%82%B7%E3%83%AB%E3%83%87%E3%83%A1%E3%83%A2%E3%81%8A%E9%A1%98%E5%85%B1%E6%9C%89%E3%81%A3%E7%84%A1" rel="stylesheet" />
+  <title>調味料メモ｜サポート</title>
+  <!-- LP は chomiryo.tethtechlabs.com に移した。ここは App Store のサポート URL と、配信中のアプリが読む規約などのために残す -->
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://chomiryo.tethtechlabs.com/" />
   <style>
-    :root {
-      --door: #fdeef1;
-      --door-deep: #ecf6f2;
-      --ink: #3b2416;
-      --ink-soft: #6f5647;
-      --paper: #fffaf1;
-      --peach: #ffe9d6;
-      --mint: #dcf2e4;
-      --butter: #fff3c4;
-      --sky: #dceefb;
-      --lilac: #ece4fa;
-      --blush: #ffe3e6;
-      --amber: #c8701a;
-      --free-bg: #d8f0e0;
-      --free-ink: #1f6b4a;
-      --plus-bg: #ffe0b8;
-      --plus-ink: #85460c;
-      --coral: #e85d47;
-      --coral-soft: #ffd9cf;
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --head: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif;
-    }
-
+    :root { --bg: #e9eff5; --ink: #3b2416; --soft: #6f5647; --paper: #fffaf1; --amber: #c8701a; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { -webkit-text-size-adjust: 100%; background: var(--door); }
     body {
-      background: linear-gradient(180deg, var(--door), var(--door-deep));
+      background: var(--bg);
       color: var(--ink);
       font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", system-ui, sans-serif;
+      line-height: 1.7;
       font-feature-settings: "palt";
-      line-height: 1.5;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
     }
-    img { display: block; max-width: 100%; height: auto; }
-
-    .page {
-      width: 100%;
-      max-width: 460px;
-      margin: 0 auto;
-      padding: 0 16px calc(112px + env(safe-area-inset-bottom));
-    }
-
-    /* —— 1枚目 —— */
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 18px 0 14px;
-      font-weight: 700;
-      font-size: 16px;
-    }
-    .brand img { width: 40px; height: 40px; border-radius: 11px; }
-    .brand .chip { margin-left: auto; }
-
-    h1, h2 {
-      font-family: var(--head);
-      font-weight: 900;
-      letter-spacing: 0.01em;
-      line-height: 1.28;
-      word-break: keep-all;
-    }
-    h1 { font-size: clamp(32px, 9.6vw, 42px); }
-    h2 { font-size: clamp(27px, 8vw, 34px); text-align: center; }
-
-    .hero-shot {
-      width: 100%;
-      margin: 18px auto 0;
-    }
-    /* 広告と同じ動画。画面の高さに収めて、扉のように角を丸める */
-    .ad {
-      display: block;
-      width: auto;
-      max-width: 100%;
-      height: min(56vh, 600px);
-      aspect-ratio: 9 / 16;
-      margin: 0 auto;
-      border-radius: 34px;
-      background: var(--door);
-      box-shadow: 0 18px 36px rgba(150, 70, 80, 0.18);
-      object-fit: cover;
-    }
-    .lead { margin-top: 34px; text-align: center; }
-
-    /* —— 札 —— */
-    .chips {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .chip {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .chip.free { background: var(--free-bg); color: var(--free-ink); }
-    .chip.plus { background: var(--plus-bg); color: var(--plus-ink); }
-    .chip.camp { background: var(--coral); color: #fff; }
-
-    /* —— 締め切りの宣伝（2027年2月末まで）。過ぎたら html に camp-over が付き、元の札と比べに戻る —— */
-    .camp-over .camp { display: none !important; }
-    html:not(.camp-over) .after-camp { display: none !important; }
-
-    /* 扉に貼るシール。白い縁と、内側のミシン目 */
-    .camp-sticker {
-      position: relative;
-      margin: 4px 6px 22px;
-      padding: 20px 16px 22px;
-      border: 6px solid #fff;
-      border-radius: 32px;
-      background: var(--coral);
-      color: #fff;
-      text-align: center;
-      box-shadow: 0 14px 28px rgba(160, 60, 40, 0.28);
-      transform: rotate(var(--tilt, 0deg));
-    }
-    .camp-sticker::after {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      border: 2px dashed var(--coral-soft);
-      border-radius: 22px;
-      pointer-events: none;
-    }
-    .camp-top { font-size: clamp(14px, 4.2vw, 17px); font-weight: 800; color: var(--coral-soft); }
-    /* 狭い画面では「〜までに」と「インストールで」の間で折る（一文字だけ落ちないように） */
-    .camp-top span { display: inline-block; white-space: nowrap; }
-    .camp-big {
-      margin-top: 4px;
-      font-family: var(--head);
-      font-weight: 900;
-      font-size: clamp(36px, 11vw, 48px);
-      line-height: 1.18;
-      word-break: keep-all;
-    }
-
-    /* ボタンの上に乗せる小さな札 */
-    .get-tag {
-      position: absolute;
-      left: 50%;
-      top: -13px;
-      z-index: 1;
-      transform: translateX(-50%) rotate(-2deg);
-      padding: 3px 12px;
-      border: 2px solid #fff;
-      border-radius: 999px;
-      background: var(--coral);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 800;
-      white-space: nowrap;
-      pointer-events: none;
-    }
-
-    /* —— 扉に貼ったメモ —— */
-    .note {
-      position: relative;
-      margin-top: 40px;
-      padding: 34px 18px 20px;
-      border-radius: 30px;
-      background: var(--tint);
-      box-shadow: 0 10px 24px rgba(90, 60, 40, 0.1);
-      transform: rotate(var(--tilt, 0deg));
-    }
-    /* 磁石。扉に留めている丸 */
-    .note::before {
-      content: "";
-      position: absolute;
-      top: -13px;
-      left: 50%;
-      width: 28px;
-      height: 28px;
-      margin-left: -14px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 36% 30%, #fff 0 9%, var(--pin) 34%);
-      box-shadow: 0 4px 7px rgba(90, 60, 40, 0.25);
-    }
-    .note img { margin: 16px auto 0; }
-
-    /* —— 無料とプラス —— */
-    .plans {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 40px;
-    }
-    .plan {
-      padding: 18px 14px;
+    main { max-width: 460px; margin: 0 auto; padding: 40px 16px 48px; }
+    h1 { font-size: 26px; font-weight: 800; }
+    .card {
+      margin-top: 20px;
+      padding: 20px 18px;
       border-radius: 26px;
       background: var(--paper);
       box-shadow: 0 10px 24px rgba(90, 60, 40, 0.1);
     }
-    .plan.is-plus { background: var(--peach); }
-    .plan .chip { margin-bottom: 10px; white-space: normal; }
-    /* 期間中は左（ずっと無料）の中身が多いので広くする。minmax(0, …) で、長い札が欄を押し広げないように */
-    .plans.camp { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-    .chip .nw { display: inline-block; white-space: nowrap; }
-    .plan li {
-      list-style: none;
-      padding: 7px 0;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.35;
-      border-top: 2px dotted rgba(59, 36, 22, 0.14);
-    }
-    .plan li:first-child { border-top: 0; }
-
-    /* —— 入手のボタン。どこにいても親指の下にある —— */
-    .get {
-      position: fixed;
-      left: 50%;
-      bottom: calc(14px + env(safe-area-inset-bottom));
-      z-index: 10;
-      width: min(calc(100% - 32px), 428px);
-      transform: translateX(-50%);
-    }
-    .get a {
+    .card a { color: inherit; }
+    .main-link {
       display: block;
-      padding: 17px 12px;
+      margin-top: 20px;
+      padding: 16px 12px;
       border-radius: 999px;
       background: var(--amber);
       color: #fff;
-      font-size: clamp(16px, 4.9vw, 19px);
       font-weight: 800;
       text-align: center;
-      white-space: nowrap;
       text-decoration: none;
-      box-shadow: 0 12px 26px rgba(150, 80, 15, 0.38);
-      transition: transform 0.28s var(--spring);
     }
-    .get a:active { transform: scale(0.95); }
-
-    footer {
-      margin-top: 44px;
-      color: var(--ink-soft);
-      font-size: 12px;
-      line-height: 1.7;
-    }
-    footer a { color: inherit; }
-    footer p + p { margin-top: 8px; }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-
-    /* —— 動き。ばねで貼りつく。JS が無い・動きを減らす設定なら、はじめから見えている —— */
-    .js .pop {
-      opacity: 0;
-      transform: translateY(26px) rotate(var(--tilt, 0deg)) scale(0.94);
-    }
-    .js .pop.in {
-      opacity: 1;
-      transform: rotate(var(--tilt, 0deg));
-      transition: transform 0.7s var(--spring), opacity 0.25s ease-out;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .js .pop { opacity: 1; transform: rotate(var(--tilt, 0deg)); transition: none; }
-      .get a { transition: none; }
-    }
+    ul { list-style: none; }
+    li + li { margin-top: 6px; }
+    .small { margin-top: 8px; color: var(--soft); font-size: 13px; }
   </style>
-  <script>
-    document.documentElement.classList.add("js");
-    // 締め切り（2027年2月28日の終わり、日本時間）を過ぎたら宣伝を隠す。延ばしたらここも直す
-    if (Date.now() >= Date.parse("2027-03-01T00:00:00+09:00")) document.documentElement.classList.add("camp-over");
-  </script>
 </head>
 <body>
-  <main class="page">
-    <header>
-      <p class="brand">
-        <img src="assets/lp/icon.webp" width="40" height="40" alt="" />
-        調味料メモ
-        <span class="chip free">iPhone で無料</span>
-      </p>
-      <div class="camp camp-sticker pop" style="--tilt: -1.6deg">
-        <p class="camp-top"><span>2027年2月末までに</span> <span>インストールで</span></p>
-        <p class="camp-big">デコも共有も<br />ずっと無料</p>
-      </div>
-      <video class="ad camp" src="assets/lp/ad.mp4" poster="assets/lp/ad-poster.webp" width="720" height="1280"
-             autoplay muted loop playsinline preload="auto"
-             aria-label="冷蔵庫の扉を開くと瓶ごとの残量が見え、家族と同じ冷蔵庫の席、扉をシールでデコる様子が流れる動画"></video>
-      <img class="hero-shot after-camp" src="assets/lp/shelf.webp" width="1000" height="1553" loading="lazy"
-           alt="冷蔵庫の棚に調味料の瓶が並び、瓶ごとに残量のメーターが出ている画面" />
-      <h1 class="lead">調味料の残量と<br />期限をむだなく管理</h1>
-    </header>
-
-    <section class="note pop" style="--tint: var(--blush); --pin: #f08a9a; --tilt: -0.8deg">
-      <h2>残りの量も<br />賞味期限も<br />ひと目でわかる</h2>
-      <img src="assets/lp/shelf.webp" width="1000" height="1553" loading="lazy"
-           alt="冷蔵庫の棚に調味料の瓶が並び、瓶ごとに残量のメーターと、あと何日・期限切れの札が出ている画面" />
-    </section>
-
-    <section class="note pop" style="--tint: var(--sky); --pin: #7fb6e6; --tilt: 0.7deg">
-      <h2>残りわずか・期限切れは<br />通知で買い忘れ防止</h2>
-      <img src="assets/lp/notify.webp" width="900" height="914" loading="lazy"
-           alt="ロック画面に残量が少ないことと賞味期限を知らせる通知が届いている" />
-    </section>
-
-    <section class="note pop" style="--tint: var(--butter); --pin: #e8b93c; --tilt: -0.7deg">
-      <h2>バーコードを読んで<br />すぐ登録</h2>
-      <img src="assets/lp/scan.webp" width="900" height="1172" loading="lazy"
-           alt="バーコードを読み取って、こいくち醤油が登録された画面" />
-    </section>
-
-    <section class="note pop" style="--tint: var(--lilac); --pin: #a98fe0; --tilt: 0.8deg">
-      <p class="chips"><span class="chip camp">2月末までに入れると ずっと無料</span><span class="chip plus after-camp">プラス（買い切り）</span><span class="chip free after-camp">招かれた人は無料</span></p>
-      <h2>家族と同じ冷蔵庫を<br />みんなで見られる</h2>
-      <img src="assets/lp/family.webp" width="900" height="1200" loading="lazy"
-           alt="みんなの冷蔵庫の席の画面と、LINE などで招待する画面" />
-    </section>
-
-    <section class="note pop" style="--tint: var(--mint); --pin: #6fc49a; --tilt: -0.7deg">
-      <p class="chips"><span class="chip camp">2月末までに入れると ずっと無料</span><span class="chip free after-camp">シール5枚まで無料</span><span class="chip plus after-camp">全部はプラス（買い切り）</span></p>
-      <h2>扉はシールで<br />デコれる</h2>
-      <img src="assets/lp/decor.webp" width="900" height="1397" loading="lazy"
-           alt="冷蔵庫の扉にシールや写真、紙のメモを貼ってデコした画面" />
-    </section>
-
-    <section class="note pop" style="--tint: var(--peach); --pin: #f0a868; --tilt: 0.6deg">
-      <p class="chips"><span class="chip camp">2月末までに入れると ずっと無料</span><span class="chip free after-camp">紙のメモは無料</span><span class="chip plus after-camp">みんなに届くのはプラス</span></p>
-      <h2>扉のメモで<br />買いもののお願いも</h2>
-      <img src="assets/lp/memo.webp" width="900" height="790" loading="lazy"
-           alt="扉のメモと「扉にメモが貼られたよ」の通知" />
-    </section>
-
-    <section class="plans camp" aria-label="2027年2月末までにインストールした方と、プラスのちがい">
-      <div class="plan pop">
-        <span class="chip camp"><span class="nw">2月末までに入れると</span> <span class="nw">ずっと無料</span></span>
-        <ul>
-          <li>残量と期限</li>
-          <li>通知</li>
-          <li>バーコード</li>
-          <li>紙のメモ</li>
-          <li>シール全部</li>
-          <li>写真のシール</li>
-          <li>冷蔵庫の色 ＋5色</li>
-          <li>みんなの冷蔵庫<br />6人まで</li>
-          <li>広告あり</li>
-        </ul>
-      </div>
-      <div class="plan is-plus pop">
-        <span class="chip plus"><span class="nw">プラス</span><span class="nw">（買い切り）</span></span>
-        <ul>
-          <li>広告なし</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="plans after-camp" aria-label="無料とプラスのちがい">
-      <div class="plan pop">
-        <span class="chip free">無料</span>
-        <ul>
-          <li>残量と期限</li>
-          <li>通知</li>
-          <li>バーコード</li>
-          <li>紙のメモ</li>
-          <li>シール5枚まで</li>
-          <li>広告あり</li>
-        </ul>
-      </div>
-      <div class="plan is-plus pop">
-        <span class="chip plus">プラス（買い切り）</span>
-        <ul>
-          <li>シール全部</li>
-          <li>写真のシール</li>
-          <li>冷蔵庫の色 ＋5色</li>
-          <li>みんなの冷蔵庫<br />6人まで</li>
-          <li>広告なし</li>
-        </ul>
-      </div>
-    </section>
-
-    <footer>
-      <p class="foot-links">
-        <a href="terms.html">利用規約</a>
-        <a href="privacy-policy.html">プライバシーポリシー</a>
-        <a href="tokushoho.html">特定商取引法に基づく表記</a>
-      </p>
-      <p>お問い合わせ：<a href="mailto:info@tethtechlabs.com">info@tethtechlabs.com</a><br />ユーザーサポート専用です。営業目的のご連絡はご遠慮ください。返信しません。</p>
-      <p>© 2026 TethTechLabs — 調味料メモ</p>
-    </footer>
+  <main>
+    <h1>調味料メモ</h1>
+    <a class="main-link" href="https://chomiryo.tethtechlabs.com/">アプリの紹介ページへ</a>
+    <div class="card">
+      <ul>
+        <li><a href="terms.html">利用規約</a></li>
+        <li><a href="privacy-policy.html">プライバシーポリシー</a></li>
+        <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <p>お問い合わせ：<a href="mailto:info@tethtechlabs.com">info@tethtechlabs.com</a></p>
+      <p class="small">ユーザーサポート専用です。営業目的のご連絡はご遠慮ください。返信しません。</p>
+    </div>
+    <p class="small">© 2026 TethTechLabs</p>
   </main>
-
-  <div class="get">
-    <span class="get-tag camp">2月末まで デコも共有も ずっと無料</span>
-    <a id="get" href="https://app-waitlist.tethtechlabs.workers.dev/go/chomiryo-memo/ios?placement=lp_sticky">App Store で無料ダウンロード</a>
-  </div>
-
-  <script>
-    /*
-      広告ごとの流入の印。広告の遷移先に utm を付けるだけでよい。
-        https://akkybooo-del.github.io/chomiryo-site/?utm_source=tiktok&utm_medium=paid_short&utm_campaign=1103&utm_content=fridge-a
-      utm_source は tiktok / instagram / youtube にそろえる。
-      ボタンは自前の中継 /go を通る。ストアへの遷移を数え、utm から ct を作って App Store へ渡すのは中継の役目。
-      表示は /api/funnel へ送る。受け付ける Origin は akkybooo-del.github.io と tethtechlabs.com / www だけで、
-      ほかの場所に置くなら APP_Promotion の src/index.js に足す。詳しくは APP_Promotion の docs/chomiryo-flow.md。
-      placement は lp で始める。それ以外だと LP 経由ではなく広告から直接と数えられる。
-    */
-    (function () {
-      var ORIGIN = "https://app-waitlist.tethtechlabs.workers.dev";
-      var APP_ID = "chomiryo-memo";
-
-      var q = new URLSearchParams(location.search);
-      var utm = {};
-      ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
-        var v = (q.get(k) || "").trim().slice(0, 100);
-        if (v) utm[k] = v;
-      });
-
-      var p = new URLSearchParams(utm);
-      p.set("placement", "lp_sticky");
-      document.getElementById("get").href = ORIGIN + "/go/" + APP_ID + "/ios?" + p.toString();
-
-      fetch(ORIGIN + "/api/funnel", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.assign({ event: "lp_view", app_id: APP_ID, page: "lp", status: "store" }, utm)),
-        credentials: "omit",
-        keepalive: true
-      }).catch(function () {});
-    })();
-
-    (function () {
-      var pops = document.querySelectorAll(".pop");
-      if (!("IntersectionObserver" in window)) {
-        pops.forEach(function (el) { el.classList.add("in"); });
-        return;
-      }
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          e.target.classList.add("in");
-          io.unobserve(e.target);
-        });
-      }, { rootMargin: "0px 0px -8% 0px" });
-      pops.forEach(function (el) { io.observe(el); });
-    })();
-  </script>
 </body>
 </html>
